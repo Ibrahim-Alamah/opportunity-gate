@@ -132,9 +132,9 @@ export interface FavoritesState {
 }
 
 /**
- * Navigation state contract between listing, favorites, and opportunity details view.
+ * Navigation state contract between listing, favorites, about page, and opportunity details view.
  */
-export type ActiveTab = 'all' | 'favorites';
+export type ActiveTab = 'all' | 'favorites' | 'about';
 
 export interface NavigationState {
   activeTab: ActiveTab;

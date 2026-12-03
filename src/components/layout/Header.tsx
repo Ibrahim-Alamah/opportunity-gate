@@ -19,6 +19,7 @@ export function Header({
 
   const isAllActive = activeTab === 'all';
   const isFavoritesActive = activeTab === 'favorites';
+  const isAboutActive = activeTab === 'about';
 
   const targetLang = language === 'ar' ? 'en' : 'ar';
   const targetDir = language === 'ar' ? 'ltr' : 'rtl';
@@ -79,6 +80,19 @@ export function Header({
               >
                 {favoritesCount}
               </bdi>
+            </button>
+
+            <button
+              type="button"
+              className={`app-header__tab-btn${
+                isAboutActive ? ' app-header__tab-btn--active' : ''
+              }`}
+              aria-current={isAboutActive ? 'page' : undefined}
+              aria-pressed={isAboutActive}
+              onClick={() => setActiveTab('about')}
+              data-testid="nav-about-btn"
+            >
+              <span>{t.nav.about}</span>
             </button>
           </nav>
 

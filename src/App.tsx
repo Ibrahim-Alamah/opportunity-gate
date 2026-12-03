@@ -16,6 +16,7 @@ import { useFavorites } from './hooks/useFavorites.ts';
 import { filterOpportunities } from './utils/filterOpportunities.ts';
 import { Header } from './components/layout/Header.tsx';
 import { Footer } from './components/layout/Footer.tsx';
+import { AboutPage } from './components/AboutPage.tsx';
 
 export function App() {
   const { language, localize, localizeList, t, formatRemainingDays } =
@@ -119,7 +120,9 @@ export function App() {
       />
 
       <main className="app-main">
-        {loading ? (
+        {activeTab === 'about' ? (
+          <AboutPage onBackToOpportunities={() => setActiveTab('all')} />
+        ) : loading ? (
           <section
             className="state-panel"
             role="status"

@@ -14,6 +14,7 @@ export interface Translations {
   nav: {
     allOpportunities: string;
     favorites: string;
+    about: string;
     languageToggleLabel: string;
     languageToggleAriaLabel: string;
     totalCountLabel: string;
@@ -98,6 +99,40 @@ export interface Translations {
     lastUpdatedLabel: string;
     copyrightNotice: string;
   };
+  about: {
+    pageTitle: string;
+    pageSubtitle: string;
+    backToOpportunitiesButton: string;
+    overviewHeading: string;
+    overviewText: string;
+    problemHeading: string;
+    problemText: string;
+    targetUsersHeading: string;
+    targetUsers: Array<{
+      title: string;
+      description: string;
+    }>;
+    objectivesHeading: string;
+    objectives: string[];
+    featuresHeading: string;
+    features: Array<{
+      title: string;
+      description: string;
+    }>;
+    techHeading: string;
+    techIntro: string;
+    techStack: Array<{
+      label: string;
+      value: string;
+      isLtr?: boolean;
+    }>;
+    dataIntegrityHeading: string;
+    dataIntegrityText: string;
+    offlineHeading: string;
+    offlineText: string;
+    scopeHeading: string;
+    scopeText: string;
+  };
 }
 
 export const TRANSLATIONS: Record<SupportedLanguage, Translations> = {
@@ -108,6 +143,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, Translations> = {
     nav: {
       allOpportunities: 'جميع الفرص',
       favorites: 'المفضلة',
+      about: 'عن المشروع',
       languageToggleLabel: 'English',
       languageToggleAriaLabel: 'التبديل إلى اللغة الإنجليزية (Switch to English)',
       totalCountLabel: 'إجمالي الفرص',
@@ -231,6 +267,116 @@ export const TRANSLATIONS: Record<SupportedLanguage, Translations> = {
       copyrightNotice:
         'بوّابة الفرص (Opportunity Gate) — مبادرة رقمية مفتوحة لخدمة الطلاب والباحثين اليمنيين.',
     },
+    about: {
+      pageTitle: 'عن مشروع بوّابة الفرص',
+      pageSubtitle:
+        'منصة ويب خفيفة وثنائية اللغة لتمكين الطلاب اليمنيين من الوصول إلى المنح الدراسية والدورات المجانية وفرص التدريب الموثقة.',
+      backToOpportunitiesButton: 'استعراض جميع الفرص',
+      overviewHeading: 'تعريف المشروع',
+      overviewText:
+        '«بوّابة الفرص» (Opportunity Gate) هو تطبيق ويب ثنائي اللغة (العربية والإنجليزية) صُمّم خصيصاً للطلاب اليمنيين للوصول إلى الفرص التعليمية والتدريبية الموثقة من مصادرها الرسمية. يركز المشروع على البساطة، وسرعة التصفح، وإتاحة البيانات المحفوظة حتى عند انقطاع الاتصال بالإنترنت.',
+      problemHeading: 'المشكلة التي يعالجها المشروع',
+      problemText:
+        'يواجه الطلاب اليمنيون صعوبة في العثور على فرص تعليمية وتدريبية موثوقة بسبب تشتت الإعلانات بين المواقع ومنصات التواصل الاجتماعي، واختلاطها بروابط غير موثقة أو منتهية الصلاحية، إضافة إلى حاجز اللغة في البوابات الأجنبية وضعف الاتصال بالإنترنت الذي يعيق تصفح المواقع الثقيلة ويؤدي إلى فوات المواعيد النهائية.',
+      targetUsersHeading: 'الفئة المستهدفة',
+      targetUsers: [
+        {
+          title: 'طلاب الجامعات اليمنيون',
+          description:
+            'طلاب البكالوريوس والدراسات العليا الباحثون عن منح دراسية وبرامج تبادل وتدريب تخصصي.',
+        },
+        {
+          title: 'خريجو الثانوية العامة',
+          description:
+            'الطلاب المتقدمون للحصول على منح البكالوريوس والدورات التأسيسية المجانية.',
+        },
+        {
+          title: 'حديثو التخرج',
+          description:
+            'الباحثون عن فرص التدريب العملي والدورات التدريبية والشهادات المجانية.',
+        },
+      ],
+      objectivesHeading: 'أهداف المشروع',
+      objectives: [
+        'تجميع المنح الدراسية والدورات المجانية وفرص التدريب الموثقة في منصة واحدة سهلة الوصول.',
+        'توفير واجهة ثنائية اللغة تدعم العربية (RTL) والإنجليزية (LTR) بشكل كامل.',
+        'تمكين البحث السريع والتصفية حسب التخصص والدولة والمرحلة الدراسية وحالة الموعد النهائي.',
+        'إبراز المواعيد النهائية القريبة عبر حساب وعرض الأيام المتبقية مباشرة داخل التطبيق.',
+        'ضمان الوصول دون اتصال بالإنترنت إلى الفرص المخزنة مؤقتاً وقائمة المفضلة المحفوظة.',
+      ],
+      featuresHeading: 'الميزات الأساسية',
+      features: [
+        {
+          title: 'عرض منظم للفرص',
+          description:
+            'تصنيف واضح للمنح الدراسية والدورات المجانية وفرص التدريب مع مؤشرات الحالة والتمويل.',
+        },
+        {
+          title: 'بحث وتصفية متقدمة',
+          description:
+            'بحث نصي فوري وفلاتر متعددة تشمل التخصص، الدولة أو النطاق الجغرافي، المرحلة الدراسية، ونمط الحضور.',
+        },
+        {
+          title: 'صفحة تفاصيل شاملة',
+          description:
+            'عرض متطلبات الأهلية، المزايا، التخصصات، تاريخ التحقق، والرابط الرسمي المباشر للتقديم.',
+        },
+        {
+          title: 'إدارة المفضلة محلياً',
+          description:
+            'حفظ الفرص المهمة محلياً في المتصفح للوصول السريع إليها في أي وقت دون الحاجة إلى حساب.',
+        },
+        {
+          title: 'مؤشرات المواعيد النهائية',
+          description:
+            'حساب الأيام المتبقية تلقائياً وتنبيه المستخدم للفرص التي ينتهي التقديم عليها قريباً.',
+        },
+        {
+          title: 'دعم ثنائي اللغة والعمل دون اتصال',
+          description:
+            'تبديل فوري بين العربية والإنجليزية مع تخزين ذكي للبيانات والواجهة للعمل أثناء انقطاع الإنترنت.',
+        },
+      ],
+      techHeading: 'التقنيات المستخدمة',
+      techIntro:
+        'يعتمد المشروع على حزمة تقنية خفيفة وحديثة دون أي مكتبات أو خطوط محمّلة من شبكات توصيل المحتوى (CDN):',
+      techStack: [
+        {
+          label: 'واجهة المستخدم والبرمجة',
+          value: 'React 18 + TypeScript + HTML5 + CSS3',
+          isLtr: true,
+        },
+        {
+          label: 'أداة البناء والتطوير',
+          value: 'Vite (configured for GitHub Pages)',
+          isLtr: true,
+        },
+        {
+          label: 'تخزين البيانات والمفضلة',
+          value: 'Static JSON + LocalStorage',
+          isLtr: true,
+        },
+        {
+          label: 'العمل دون اتصال',
+          value: 'Service Worker (Cache Storage)',
+          isLtr: true,
+        },
+        {
+          label: 'التحكم بالإصدارات والنشر',
+          value: 'Git + GitHub + GitHub Pages',
+          isLtr: true,
+        },
+      ],
+      dataIntegrityHeading: 'نزاهة البيانات والتوثيق',
+      dataIntegrityText:
+        'تعتمد جميع الفرص المدرجة حصرياً على مصادرها الرسمية، وتحتوي كل فرصة على رابط المصدر الرسمي وتاريخ التحقق. يُمنع منعاً باتاً نشر فرص غير موثقة أو بيانات تجريبية بوصفها فرصاً حقيقية.',
+      offlineHeading: 'آلية العمل دون اتصال بالإنترنت',
+      offlineText:
+        'يستخدم التطبيق Service Worker لتخزين ملفات الواجهة الأساسية وملف بيانات الفرص (opportunities.json) محلياً في المتصفح، بينما تُحفظ قائمة المفضلة وتفضيل اللغة في LocalStorage لضمان استمرار التصفح عند ضعف أو انقطاع الإنترنت.',
+      scopeHeading: 'نطاق المشروع وإخلاء المسؤولية',
+      scopeText:
+        'المنصة مخصصة لعرض الفرص الموثقة وتسهيل الوصول إلى مصادرها الرسمية فقط. لا يتضمن التطبيق حسابات مستخدمين، ولا نماذج تقديم داخلية، ولا إشعارات بريدية أو خارجية، ولا يمثل جهة مانحة.',
+    },
   },
   en: {
     appTitle: 'Opportunity Gate',
@@ -239,6 +385,7 @@ export const TRANSLATIONS: Record<SupportedLanguage, Translations> = {
     nav: {
       allOpportunities: 'All Opportunities',
       favorites: 'Favorites',
+      about: 'About',
       languageToggleLabel: 'العربية',
       languageToggleAriaLabel: 'Switch language to Arabic (التبديل إلى العربية)',
       totalCountLabel: 'Total Opportunities',
@@ -362,6 +509,111 @@ export const TRANSLATIONS: Record<SupportedLanguage, Translations> = {
       lastUpdatedLabel: 'Dataset last updated:',
       copyrightNotice:
         'Opportunity Gate (بوّابة الفرص) — An open educational resource for Yemeni students and researchers.',
+    },
+    about: {
+      pageTitle: 'About Opportunity Gate',
+      pageSubtitle:
+        'A lightweight, bilingual web platform empowering Yemeni students to discover verified scholarships, free courses, and internships.',
+      backToOpportunitiesButton: 'Browse All Opportunities',
+      overviewHeading: 'Project Overview',
+      overviewText:
+        'Opportunity Gate (بوّابة الفرص) is a bilingual (Arabic and English) web application designed specifically for Yemeni students to access verified educational and training opportunities from official sources. It prioritizes simplicity, fast navigation, and offline access to cached data.',
+      problemHeading: 'Problem Statement',
+      problemText:
+        'Yemeni students face significant challenges finding reliable opportunities because official announcements are scattered across websites and social media, often mixed with unverified or expired links. Language barriers on English-only portals and frequent internet outages further hinder browsing heavy websites and cause missed deadlines.',
+      targetUsersHeading: 'Target Users',
+      targetUsers: [
+        {
+          title: 'Yemeni University Students',
+          description:
+            'Undergraduate and graduate students seeking scholarships, exchange programs, and specialized training.',
+        },
+        {
+          title: 'Yemeni High School Graduates',
+          description:
+            'Applicants looking for undergraduate scholarships and foundational free courses.',
+        },
+        {
+          title: 'Recent Yemeni Graduates',
+          description:
+            'Graduates pursuing internships and free certification courses.',
+        },
+      ],
+      objectivesHeading: 'Project Objectives',
+      objectives: [
+        'Centralize verified scholarships, free courses, and internships in one accessible web platform.',
+        'Provide a complete bilingual interface supporting Arabic (RTL) and English (LTR).',
+        'Enable fast keyword search and filtering by field of study, country, study level, and deadline.',
+        'Highlight approaching deadlines by calculating and displaying remaining days directly in the app.',
+        'Ensure offline access to previously cached opportunities and saved favorites.',
+      ],
+      featuresHeading: 'Core Features',
+      features: [
+        {
+          title: 'Structured Opportunity Listing',
+          description:
+            'Clear categorization of scholarships, free courses, and internships with status and funding badges.',
+        },
+        {
+          title: 'Search & Multi-Faceted Filtering',
+          description:
+            'Instant keyword search and filters for field of study, country/scope, study level, and delivery mode.',
+        },
+        {
+          title: 'Comprehensive Details View',
+          description:
+            'Full eligibility criteria, benefits, verification date, and direct official source links.',
+        },
+        {
+          title: 'Local Favorites Management',
+          description:
+            'Bookmark preferred opportunities locally in the browser for quick access without needing an account.',
+        },
+        {
+          title: 'In-App Deadline Indicators',
+          description:
+            'Automatic calculation of remaining days and visual highlights for closing-soon opportunities.',
+        },
+        {
+          title: 'Bilingual & Offline-Capable',
+          description:
+            'Instant switching between Arabic and English with local caching for reliable access during outages.',
+        },
+      ],
+      techHeading: 'Technology Stack',
+      techIntro:
+        'The platform uses a clean, lightweight stack with all dependencies installed locally and zero external CDN requests:',
+      techStack: [
+        {
+          label: 'Frontend & Styling',
+          value: 'React 18 + TypeScript + HTML5 + CSS3',
+        },
+        {
+          label: 'Build Tooling',
+          value: 'Vite (configured for GitHub Pages)',
+        },
+        {
+          label: 'Data & Client Storage',
+          value: 'Static JSON + LocalStorage',
+        },
+        {
+          label: 'Offline Support',
+          value: 'Service Worker (Cache Storage)',
+        },
+        {
+          label: 'Version Control & Hosting',
+          value: 'Git + GitHub + GitHub Pages',
+        },
+      ],
+      dataIntegrityHeading: 'Data Integrity & Verification',
+      dataIntegrityText:
+        'Every listed opportunity relies exclusively on official sources and includes a valid official source URL and verification date. Unverified or mock data is strictly prohibited.',
+      offlineHeading: 'How Offline Support Works',
+      offlineText:
+        'A Service Worker caches the core application shell and the verified dataset (opportunities.json), while saved favorites and language preferences are persisted in LocalStorage so students can review cached opportunities even without an active internet connection.',
+      scopeHeading: 'Scope & Disclaimer',
+      scopeText:
+        'Opportunity Gate is an informational discovery platform linking to official providers. It does not offer user accounts, in-app application submissions, or email/push notifications, and it is not a granting organization.',
     },
   },
 };
